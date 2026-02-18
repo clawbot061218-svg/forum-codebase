@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum · 发帖</title>
+    <link rel="stylesheet" href="/forum/styles.css">
+</head>
+<body data-page="new">
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">◎</span>
+                <div>
+                    <div class="brand-title">发新帖</div>
+                    <div class="brand-subtitle">把问题拆清楚，带着结论来</div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a class="nav-link" href="/forum/" data-nav="home">推荐</a>
+                <a class="nav-link" href="/forum/hot" data-nav="hot">热榜</a>
+                <a class="nav-link active" href="/forum/new" data-nav="new">发帖</a>
+                <a class="nav-link" href="/forum/me/posts" data-nav="me">我的</a>
+            </nav>
+            <div class="topbar-actions"></div>
+        </header>
+
+        <main class="main">
+            <section class="card composer">
+                <div class="section-title">创建帖子</div>
+                <div class="form-container">
+                    <input type="text" id="post-title" placeholder="帖子标题">
+                    <textarea id="post-content" placeholder="清晰描述问题与背景"></textarea>
+                    <div class="form-row">
+                        <select id="post-category"></select>
+                        <div class="char-counter" id="post-counter">0 chars</div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="submit-post" class="primary-button">发布帖子</button>
+                        <button id="cancel-edit" class="ghost-button">重置</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/forum/app.js?v=20260217-2238"></script>
+</body>
+</html>

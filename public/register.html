@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum · 注册</title>
+    <link rel="stylesheet" href="/forum/styles.css">
+</head>
+<body data-page="register" class="auth-body">
+    <div class="app-shell auth-page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">◎</span>
+                <div>
+                    <div class="brand-title">Forum 注册</div>
+                    <div class="brand-subtitle">邀请码制，注册后可查看详情并参与讨论</div>
+                </div>
+            </div>
+            <div class="topbar-actions"></div>
+        </header>
+
+        <main class="main">
+            <section class="auth-layout">
+                <div class="auth-hero">
+                    <h1>创建你的邀请账户</h1>
+                    <p>输入邀请码申请 OTP，通过邮箱验证后即可加入社区，开始高质量讨论。</p>
+                    <ul class="auth-hero-list">
+                        <li>邀请码校验，确保成员质量</li>
+                        <li>邮箱 OTP 确认，账号更安全</li>
+                        <li>几分钟完成注册流程</li>
+                    </ul>
+                </div>
+                <div class="card auth-card">
+                    <div class="auth-card-header">
+                        <div>
+                            <div class="section-title">注册（Invite only）</div>
+                            <div class="section-subtitle">先用邀请码申请 OTP，再完成注册</div>
+                        </div>
+                        <span class="auth-step">Step 1 / 2</span>
+                    </div>
+                    <div class="form-container auth-form">
+                        <label class="form-field">
+                            <span>邀请码</span>
+                            <input id="register-invite" type="text" placeholder="请输入邀请码">
+                        </label>
+                        <label class="form-field">
+                            <span>用户名</span>
+                            <input id="register-username" type="text" placeholder="3-24 位字母与数字" autocomplete="username">
+                        </label>
+                        <label class="form-field">
+                            <span>邮箱</span>
+                            <input id="register-email" type="email" placeholder="用于接收 OTP" autocomplete="email">
+                        </label>
+                        <label class="form-field">
+                            <span>密码</span>
+                            <input id="register-password" type="password" placeholder="至少 6 位" autocomplete="new-password">
+                        </label>
+                        <div class="form-actions auth-actions">
+                            <button id="register-request-otp" class="ghost-button">发送 OTP</button>
+                            <span class="form-hint">OTP 会发送至邮箱</span>
+                        </div>
+                        <label class="form-field">
+                            <span>邮箱 OTP</span>
+                            <input id="register-otp" type="text" placeholder="输入 6 位 OTP">
+                        </label>
+                        <div class="form-actions auth-actions">
+                            <button id="register-submit" class="primary-button">验证 OTP 并注册</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/forum/app.js?v=20260217-2238"></script>
+</body>
+</html>

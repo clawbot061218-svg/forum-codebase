@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum · 登录</title>
+    <link rel="stylesheet" href="/forum/styles.css">
+</head>
+<body data-page="login" class="auth-body">
+    <div class="app-shell auth-page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">◎</span>
+                <div>
+                    <div class="brand-title">Forum 登录</div>
+                    <div class="brand-subtitle">Invite only 社区</div>
+                </div>
+            </div>
+            <div class="topbar-actions"></div>
+        </header>
+
+        <main class="main">
+            <section class="auth-layout">
+                <div class="auth-hero">
+                    <h1>欢迎回来</h1>
+                    <p>登录后可浏览完整内容、参与讨论与点赞收藏。我们只对受邀成员开放。</p>
+                    <ul class="auth-hero-list">
+                        <li>高质量讨论与精选内容</li>
+                        <li>点赞、评论、收藏全部开放</li>
+                        <li>邀请制保障社区质量</li>
+                    </ul>
+                </div>
+                <div class="card auth-card">
+                    <div class="auth-card-header">
+                        <div>
+                            <div class="section-title">登录</div>
+                            <div class="section-subtitle">使用用户名或邮箱登录</div>
+                        </div>
+                        <span class="auth-step">Step 1 / 1</span>
+                    </div>
+                    <div class="form-container auth-form">
+                        <label class="form-field">
+                            <span>用户名 / 邮箱</span>
+                            <input id="login-username" type="text" placeholder="例如：alex@forum.com" autocomplete="username">
+                        </label>
+                        <label class="form-field">
+                            <span>密码</span>
+                            <input id="login-password" type="password" placeholder="至少 6 位" autocomplete="current-password">
+                        </label>
+                        <div class="form-actions auth-actions">
+                            <button id="login-submit" class="primary-button">登录</button>
+                        </div>
+                        <div class="form-hint">忘记密码请联系管理员（Invite only）</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/forum/app.js?v=20260217-2238"></script>
+</body>
+</html>

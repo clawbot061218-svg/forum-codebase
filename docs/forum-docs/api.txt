@@ -1,0 +1,63 @@
+Forum API
+
+Health
+- GET /forum/api/health
+  - 200 OK -> "OK"
+
+Posts
+- GET /forum/api/posts
+  - Optional query: category ("All" returns all)
+  - Response: { posts: [ { id, title, content, category, likes, favorites, liked, favorited, views, source_url, created_at, comments_count } ] }
+
+- GET /forum/api/hot
+  - Query: window=24h|7d|30d
+  - Response: { posts: [ { id, title, content, category, likes, favorites, liked, favorited, views, created_at, comments_count, hot_score } ], window }
+
+- GET /forum/api/posts/:id
+  - Response: { post: { id, title, content, category, likes, favorites, liked, favorited, views, source_url, created_at, comments_count } }
+
+- POST /forum/api/posts
+  - Body: { title, content, category, source_url? }
+  - Response: { id }
+
+- PUT /forum/api/posts/:id
+  - Body: { title, content, category }
+  - Response: { changes }
+
+- POST /forum/api/posts/:id/like
+  - Response: { liked, likes }
+
+- POST /forum/api/posts/:id/favorite
+  - Response: { favorited, favorites }
+
+- POST /forum/api/posts/:id/view
+  - Response: { changes }
+
+- DELETE /forum/api/posts/:id
+  - Response: { deleted }
+
+Comments
+- GET /forum/api/posts/:id/comments
+  - Query: sort=latest|hot
+  - Response: { comments: [ { id, post_id, content, parent_id, user_id, likes, liked, created_at, can_delete, replies: [ { id, content, parent_id, user_id, likes, created_at, can_delete } ] } ], sort }
+
+- POST /forum/api/posts/:id/comments
+  - Body: { content, parent_id? }
+  - Validation: content length < 300 (trimmed, non-empty)
+  - Response: { id }
+
+- POST /forum/api/comments/:id/like
+  - Response: { changes }
+
+- DELETE /forum/api/comments/:id
+  - Response: { deleted }
+
+Me
+- GET /forum/api/me/posts
+  - Response: { posts: [ { ...post fields... } ] }
+
+- GET /forum/api/me/comments
+  - Response: { comments: [ { id, post_id, content, created_at, post_title } ] }
+
+- GET /forum/api/me/favorites
+  - Response: { posts: [ { ...post fields... } ] }

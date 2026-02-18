@@ -1,0 +1,35 @@
+Forum PRD (Zhihu-style IA Iteration)
+
+Goal
+- Split the forum into clear pages (home feed, hot list, post detail, personal pages, new post) with forum‑like discussion flow.
+
+Core Features
+1) Information Architecture & Navigation
+- Top nav: 推荐 / 热榜 / 发帖 / 我的 (current page highlighted).
+- Homepage focuses on recommended feed, not all content on one page.
+- Personal area is split into “我的帖子”与“我的评论”两页。
+
+2) Hot Ranking Mechanism
+- Heat formula: (likes*3 + comments*2 + views*0.2) / (1 + ageHours/12).
+- Time windows: 24h / 7d / 30d.
+- Hot list includes rank badge, summary, and entry to post detail.
+
+3) Post Detail & Comments
+- Dedicated /forum/post/:id page with main post + comment stream.
+- Comment sorting toggle: 最新 / 热度.
+- Clear floor numbers and reply chain (at least one level shown).
+- Reply indicator + cancel flow.
+- Comment input keeps <300 validation with counter feedback.
+
+4) Personal Pages
+- /forum/me/posts shows my posts with delete action.
+- /forum/me/comments shows my comments with link back to post.
+
+5) Visual & Usability
+- Consistent card hierarchy, meta chips for views/comments.
+- Empty states and toast feedback.
+- Source_url stored but never displayed.
+- /forum/api/health returns OK.
+
+Notes
+- Multiple pages share one visual system; information density is increased but still readable.
